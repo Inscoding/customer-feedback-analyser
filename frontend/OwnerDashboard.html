@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Business Owner Pro - Rajesh Kumar</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      :root {
+        --primary-blue: #1e3c72;
+        --primary-dark: #1a1a1a;
+        --primary-light: #f3f2f1;
+        --border-color: #d2d0ce;
+        --text-primary: #323130;
+        --success: #107c10;
+        --warning: #d83b01;
+        --error: #a80000;
+        --owner: #8e44ad;
+        --customer: #3498db;
+        --gradient: linear-gradient(135deg, #1e3c72, #2a5298);
+        --owner-gradient: linear-gradient(135deg, #8e44ad, #3498db);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f5f7fa;
+        color: var(--text-primary);
+        line-height: 1.6;
+      }
+
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar Navigation */
+      .sidebar {
+        width: 280px;
+        background: var(--primary-dark);
+        color: white;
+        padding: 20px 0;
+      }
+
+      .logo {
+        padding: 0 20px 20px;
+        border-bottom: 1px solid #333;
+        margin-bottom: 20px;
+      }
+
+      .logo h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: white;
+        background: var(--owner-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .user-info {
+        padding: 0 20px 20px;
+        text-align: center;
+      }
+
+      .user-avatar {
+        width: 80px;
+        height: 80px;
+        background: var(--owner-gradient);
+        border-radius: 50%;
+        margin: 0 auto 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        border: 3px solid white;
+        overflow: hidden;
+      }
+
+      .user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .user-name {
+        font-weight: 600;
+        margin-bottom: 5px;
+        font-size: 1.1rem;
+      }
+
+      .user-role {
+        font-size: 0.85rem;
+        color: #8a8886;
+      }
+
+      .nav-section {
+        margin-bottom: 25px;
+      }
+
+      .nav-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #8a8886;
+        padding: 0 20px 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .nav-links {
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-bottom: 2px;
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+        cursor: pointer;
+      }
+
+      .nav-links a:hover {
+        background-color: #2b2b2b;
+      }
+
+      .nav-links a.active {
+        background-color: var(--owner);
+        border-left: 3px solid #9b59b6;
+      }
+
+      .nav-links .icon {
+        margin-right: 12px;
+        font-size: 1.1rem;
+        width: 20px;
+        text-align: center;
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Top Header */
+      .top-header {
+        background: white;
+        border-bottom: 1px solid var(--border-color);
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .breadcrumb {
+        font-size: 0.9rem;
+        color: #605e5c;
+      }
+
+      .breadcrumb a {
+        color: var(--primary-blue);
+        text-decoration: none;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        border: 1px solid var(--border-color);
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background: var(--owner);
+        color: white;
+        border-color: var(--owner);
+      }
+
+      .btn-success {
+        background: var(--success);
+        color: white;
+        border-color: var(--success);
+      }
+
+      .btn:hover {
+        background: #f3f2f1;
+        transform: translateY(-1px);
+      }
+
+      .btn-primary:hover {
+        background: #7d3c98;
+      }
+
+      .btn-success:hover {
+        background: #0d6b0d;
+      }
+
+      /* Content Area */
+      .content {
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+      }
+
+      .page-header {
+        margin-bottom: 24px;
+      }
+
+      .page-title {
+        font-size: 2.2rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text-primary);
+        background: var(--owner-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .page-meta {
+        color: #605e5c;
+        font-size: 0.9rem;
+      }
+
+      /* Profile Header */
+      .profile-header {
+        background: var(--gradient);
+        color: white;
+        padding: 20px 0;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+      }
+
+      .profile-header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 30px;
+      }
+
+      .profile-section {
+        display: flex;
+        align-items: center;
+      }
+
+      .profile-image {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        border: 4px solid white;
+        overflow: hidden;
+        margin-right: 25px;
+        position: relative;
+        background-color: #e0e0e0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .profile-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .profile-info h1 {
+        font-size: 28px;
+        margin-bottom: 5px;
+      }
+
+      .profile-info p {
+        font-size: 18px;
+        opacity: 0.9;
+      }
+
+      .edit-profile-btn {
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        color: white;
+        padding: 8px 20px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+      }
+
+      .edit-profile-btn:hover {
+        background-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .edit-profile-btn i {
+        margin-right: 8px;
+      }
+
+      /* Quick Actions */
+      .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      .action-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .action-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .action-icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+      }
+
+      .action-title {
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+      }
+
+      .action-desc {
+        font-size: 0.9rem;
+        color: #605e5c;
+      }
+
+      /* Dashboard Grid */
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .metric-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+      }
+
+      .metric-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .metric-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .metric-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .metric-value {
+        font-size: 2.5rem;
+        font-weight: 300;
+        margin-bottom: 8px;
+        background: var(--owner-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .metric-trend {
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .trend-up {
+        color: var(--success);
+      }
+
+      .trend-down {
+        color: var(--error);
+      }
+
+      /* Businesses Grid */
+      .businesses-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .business-card {
+        border: 1px solid #eaeaea;
+        border-radius: 10px;
+        overflow: hidden;
+        transition: transform 0.3s, box-shadow 0.3s;
+        background: white;
+      }
+
+      .business-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .business-image {
+        height: 160px;
+        background-color: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+        font-size: 14px;
+        position: relative;
+      }
+
+      .business-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .business-info {
+        padding: 15px;
+      }
+
+      .business-info h3 {
+        margin-bottom: 8px;
+        font-size: 18px;
+      }
+
+      .business-info p {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 12px;
+      }
+
+      .business-stats {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        color: #777;
+      }
+
+      /* Forms Section */
+      .forms-section {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .section-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--border-color);
+        background: var(--owner-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      .form-label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .form-input,
+      .form-select,
+      .form-textarea {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+      }
+
+      .form-input:focus,
+      .form-select:focus,
+      .form-textarea:focus {
+        outline: none;
+        border-color: var(--owner);
+        box-shadow: 0 0 0 2px rgba(142, 68, 173, 0.2);
+      }
+
+      .form-textarea {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      .form-actions {
+        display: flex;
+        gap: 12px;
+        margin-top: 24px;
+      }
+
+      /* Business List */
+      .business-list {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+      }
+
+      .list-header {
+        padding: 20px 24px;
+        background: #faf9f8;
+        border-bottom: 1px solid var(--border-color);
+        font-weight: 600;
+        font-size: 1.1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .business-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      .business-table th {
+        background: #faf9f8;
+        padding: 16px 20px;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.9rem;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .business-table td {
+        padding: 16px 20px;
+        border-bottom: 1px solid #edebe9;
+        font-size: 0.9rem;
+      }
+
+      .business-table tr:hover {
+        background: #f8f9fa;
+      }
+
+      .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+      }
+
+      .status-active {
+        background: #dff6dd;
+        color: #107c10;
+      }
+
+      .status-inactive {
+        background: #f4f4f4;
+        color: #605e5c;
+      }
+
+      .status-pending {
+        background: #fff4ce;
+        color: #8a6800;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 8px;
+      }
+
+      .action-btn {
+        padding: 6px 12px;
+        border: 1px solid var(--border-color);
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        transition: all 0.2s;
+      }
+
+      .action-btn.edit {
+        background: #e7f3ff;
+        color: var(--primary-blue);
+        border-color: var(--primary-blue);
+      }
+
+      .action-btn.delete {
+        background: #f8d7da;
+        color: var(--error);
+        border-color: var(--error);
+      }
+
+      .action-btn.view {
+        background: #dff6dd;
+        color: var(--success);
+        border-color: var(--success);
+      }
+
+      .action-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Business Details */
+      .business-details {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 30px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        display: none;
+      }
+
+      .business-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--border-color);
+      }
+
+      .business-name {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: var(--owner-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .business-info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .info-card {
+        background: #faf9f8;
+        padding: 16px;
+        border-radius: 6px;
+        border-left: 4px solid var(--owner);
+      }
+
+      .info-label {
+        font-size: 0.9rem;
+        color: #605e5c;
+        margin-bottom: 4px;
+      }
+
+      .info-value {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      /* Stats Cards */
+      .stats-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .stat-card {
+        background: var(--gradient);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+      }
+
+      .stat-card h3 {
+        font-size: 14px;
+        margin-bottom: 10px;
+        opacity: 0.9;
+      }
+
+      .stat-card .value {
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .chart-container {
+        height: 300px;
+        background-color: #f9f9f9;
+        border-radius: 8px;
+        padding: 15px;
+        margin-top: 20px;
+      }
+
+      /* Modal */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        background-color: white;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 500px;
+        padding: 25px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .modal-header h2 {
+        color: var(--primary-blue);
+      }
+
+      .close-modal {
+        background: none;
+        border: none;
+        font-size: 24px;
+        cursor: pointer;
+        color: #777;
+      }
+
+      .file-upload {
+        position: relative;
+        display: inline-block;
+        width: 100%;
+      }
+
+      .file-upload input {
+        opacity: 0;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+      }
+
+      .file-upload-label {
+        display: block;
+        padding: 10px 15px;
+        background-color: #f0f0f0;
+        border: 1px dashed #ccc;
+        border-radius: 6px;
+        text-align: center;
+        cursor: pointer;
+      }
+
+      /* Focus Mode */
+      .focus-mode .sidebar {
+        display: none;
+      }
+
+      .focus-mode .main-content {
+        width: 100%;
+      }
+
+      /* Tab Content */
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .form-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .app-container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+        }
+
+        .quick-actions {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-header-content {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .profile-section {
+          flex-direction: column;
+          margin-bottom: 20px;
+        }
+
+        .profile-image {
+          margin-right: 0;
+          margin-bottom: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar">
+        <div class="logo">
+          <h1>Business Owner Pro</h1>
+        </div>
+
+        <div class="user-info">
+          <div class="user-avatar" id="sidebarProfileImage">
+            <i class="fas fa-user"></i>
+          </div>
+          <div class="user-name">Rajesh Kumar</div>
+          <div class="user-role">Mall Owner & Manager</div>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-title">Management</div>
+          <ul class="nav-links">
+            <li>
+              <a class="active" onclick="showTab('dashboard')"
+                ><span class="icon">📊</span>Dashboard</a
+              >
+            </li>
+            <li>
+              <a onclick="showTab('business')"
+                ><span class="icon">🏬</span>My Businesses</a
+              >
+            </li>
+            <li>
+              <a onclick="showTab('addBusiness')"
+                ><span class="icon">➕</span>Add Business</a
+              >
+            </li>
+            <li>
+              <a onclick="showTab('analytics')"
+                ><span class="icon">📈</span>Analytics</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-title">Tools</div>
+          <ul class="nav-links">
+            <li>
+              <a onclick="showTab('feedback')"
+                ><span class="icon">👥</span>Customer Feedback</a
+              >
+            </li>
+            <li>
+              <a onclick="showTab('reports')"
+                ><span class="icon">💰</span>Revenue Reports</a
+              >
+            </li>
+            <li>
+              <a onclick="showTab('settings')"
+                ><span class="icon">⚙️</span>Settings</a
+              >
+            </li>
+            <!-- LOGOUT BUTTON ADDED -->
+            <li>
+              <a onclick="logout()"><span class="icon">🚪</span> Logout</a>
+            </li>
+            <li>
+              <a onclick="switchToCustomerView()"
+                ><span class="icon">👀</span>Switch to Customer View</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+          <div class="breadcrumb">
+            Business Owner Pro / <strong id="currentTab">Dashboard</strong>
+          </div>
+          <div class="header-actions">
+            <button class="btn" onclick="toggleFocusMode()">
+              🎯 Focus Mode
+            </button>
+            <button class="btn btn-primary" onclick="generateReport()">
+              📊 Generate Report
+            </button>
+          </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content">
+          <!-- Profile Header -->
+          <div class="profile-header">
+            <div class="profile-header-content">
+              <div class="profile-section">
+                <div class="profile-image" id="profileImage">
+                  <i class="fas fa-camera"></i>
+                  <span>Add Photo</span>
+                </div>
+                <div class="profile-info">
+                  <h1>Rajesh Kumar</h1>
+                  <p>Mall Owner & Manager</p>
+                </div>
+              </div>
+              <button class="edit-profile-btn" id="editProfileBtn">
+                <i class="fas fa-edit"></i> Edit Profile
+              </button>
+            </div>
+          </div>
+
+          <!-- Dashboard Tab -->
+          <div id="dashboard" class="tab-content active">
+            <div class="page-header">
+              <h1 class="page-title">Owner Dashboard</h1>
+              <div class="page-meta">
+                Welcome back, Rajesh! Here's your business overview
+              </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+              <div class="action-card" onclick="showTab('addBusiness')">
+                <div class="action-icon">🏬</div>
+                <div class="action-title">Add New Business</div>
+                <div class="action-desc">
+                  Register shopping mall, cinema, or retail store
+                </div>
+              </div>
+              <div class="action-card" onclick="showTab('business')">
+                <div class="action-icon">📍</div>
+                <div class="action-title">Manage Businesses</div>
+                <div class="action-desc">
+                  View and edit your business portfolio
+                </div>
+              </div>
+              <div class="action-card" onclick="showTab('analytics')">
+                <div class="action-icon">📊</div>
+                <div class="action-title">View Analytics</div>
+                <div class="action-desc">
+                  Customer feedback & performance reports
+                </div>
+              </div>
+              <div class="action-card" onclick="showTab('reports')">
+                <div class="action-icon">💰</div>
+                <div class="action-title">Revenue Reports</div>
+                <div class="action-desc">Track your financial performance</div>
+              </div>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="dashboard-grid">
+              <div class="metric-card">
+                <div class="metric-header">
+                  <div class="metric-title">Total Businesses</div>
+                </div>
+                <div class="metric-value">8</div>
+                <div class="metric-trend trend-up">↑ 2 new this month</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-header">
+                  <div class="metric-title">Active Locations</div>
+                </div>
+                <div class="metric-value">24</div>
+                <div class="metric-trend trend-up">↑ 5 new locations</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-header">
+                  <div class="metric-title">Avg Rating</div>
+                </div>
+                <div class="metric-value">4.3⭐</div>
+                <div class="metric-trend trend-up">↑ 0.2 from last month</div>
+              </div>
+              <div class="metric-card">
+                <div class="metric-header">
+                  <div class="metric-title">Total Feedbacks</div>
+                </div>
+                <div class="metric-value">1,247</div>
+                <div class="metric-trend trend-up">↑ 156 this week</div>
+              </div>
+            </div>
+
+            <!-- Recent Businesses -->
+            <div class="businesses-grid">
+              <div
+                class="business-card"
+                onclick="viewBusinessDetails('citycenter')"
+              >
+                <div class="business-image">
+                  <i class="fas fa-store"></i>
+                  <span>Add Business Photo</span>
+                </div>
+                <div class="business-info">
+                  <h3>City Center Mall</h3>
+                  <p>Shopping mall with 150+ stores</p>
+                  <div class="business-stats">
+                    <span><i class="fas fa-star"></i> 4.5 (247 reviews)</span>
+                    <span
+                      ><i class="fas fa-map-marker-alt"></i> 2 locations</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="business-card" onclick="viewBusinessDetails('pvr')">
+                <div class="business-image">
+                  <i class="fas fa-store"></i>
+                  <span>Add Business Photo</span>
+                </div>
+                <div class="business-info">
+                  <h3>PVR Cinemas</h3>
+                  <p>Premium cinema experience</p>
+                  <div class="business-stats">
+                    <span><i class="fas fa-star"></i> 4.2 (189 reviews)</span>
+                    <span
+                      ><i class="fas fa-map-marker-alt"></i> 2 locations</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div class="business-card" onclick="showTab('addBusiness')">
+                <div class="business-image">
+                  <i class="fas fa-plus-circle"></i>
+                  <span>Add New Business</span>
+                </div>
+                <div class="business-info">
+                  <h3>Add New Business</h3>
+                  <p>Click to add a new business to your portfolio</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- My Businesses Tab -->
+          <div id="business" class="tab-content">
+            <div class="page-header">
+              <h1 class="page-title">My Businesses</h1>
+              <div class="page-meta">Manage all your registered businesses</div>
+            </div>
+
+            <div class="business-list">
+              <div class="list-header">
+                Registered Businesses
+                <button
+                  class="btn btn-primary"
+                  onclick="showTab('addBusiness')"
+                >
+                  ➕ Add New Business
+                </button>
+              </div>
+              <table class="business-table">
+                <thead>
+                  <tr>
+                    <th>Business Name</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Rating</th>
+                    <th>Feedbacks</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>City Center Mall</strong></td>
+                    <td>Shopping Mall</td>
+                    <td>Hyderabad, Madhapur</td>
+                    <td>4.5⭐ (247)</td>
+                    <td>1,247</td>
+                    <td>
+                      <span class="status-badge status-active">Active</span>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button
+                          class="action-btn view"
+                          onclick="viewBusinessDetails('citycenter')"
+                        >
+                          👁️ View
+                        </button>
+                        <button
+                          class="action-btn edit"
+                          onclick="editBusiness('citycenter')"
+                        >
+                          ✏️ Edit
+                        </button>
+                        <button
+                          class="action-btn delete"
+                          onclick="deleteBusiness('citycenter')"
+                        >
+                          🗑️ Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>PVR Cinemas</strong></td>
+                    <td>Cinema Theater</td>
+                    <td>Inorbit Mall, Madhapur</td>
+                    <td>4.2⭐ (189)</td>
+                    <td>856</td>
+                    <td>
+                      <span class="status-badge status-active">Active</span>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button
+                          class="action-btn view"
+                          onclick="viewBusinessDetails('pvr')"
+                        >
+                          👁️ View
+                        </button>
+                        <button
+                          class="action-btn edit"
+                          onclick="editBusiness('pvr')"
+                        >
+                          ✏️ Edit
+                        </button>
+                        <button
+                          class="action-btn delete"
+                          onclick="deleteBusiness('pvr')"
+                        >
+                          🗑️ Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>Food Court Express</strong></td>
+                    <td>Food Court</td>
+                    <td>City Center Mall</td>
+                    <td>4.1⭐ (134)</td>
+                    <td>423</td>
+                    <td>
+                      <span class="status-badge status-active">Active</span>
+                    </td>
+                    <td>
+                      <div class="action-buttons">
+                        <button
+                          class="action-btn view"
+                          onclick="viewBusinessDetails('foodcourt')"
+                        >
+                          👁️ View
+                        </button>
+                        <button
+                          class="action-btn edit"
+                          onclick="editBusiness('foodcourt')"
+                        >
+                          ✏️ Edit
+                        </button>
+                        <button
+                          class="action-btn delete"
+                          onclick="deleteBusiness('foodcourt')"
+                        >
+                          🗑️ Delete
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Business Details Section -->
+            <div id="businessDetails" class="business-details">
+              <div class="business-header">
+                <div class="business-name" id="detailBusinessName">
+                  City Center Mall
+                </div>
+                <button class="btn" onclick="hideBusinessDetails()">
+                  ← Back to List
+                </button>
+              </div>
+
+              <div class="business-info-grid">
+                <div class="info-card">
+                  <div class="info-label">Business Type</div>
+                  <div class="info-value" id="detailBusinessType">
+                    Shopping Mall
+                  </div>
+                </div>
+                <div class="info-card">
+                  <div class="info-label">Total Locations</div>
+                  <div class="info-value" id="detailLocations">2</div>
+                </div>
+                <div class="info-card">
+                  <div class="info-label">Average Rating</div>
+                  <div class="info-value" id="detailRating">
+                    4.5⭐ (247 reviews)
+                  </div>
+                </div>
+                <div class="info-card">
+                  <div class="info-label">Total Feedbacks</div>
+                  <div class="info-value" id="detailFeedbacks">1,247</div>
+                </div>
+              </div>
+
+              <h3 class="section-title">Location Details</h3>
+              <div class="business-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Location Name</th>
+                      <th>Address</th>
+                      <th>City</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="locationDetails">
+                    <!-- Locations will be populated by JavaScript -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Add Business Tab -->
+          <div id="addBusiness" class="tab-content">
+            <div class="page-header">
+              <h1 class="page-title">Add New Business</h1>
+              <div class="page-meta">
+                Register your shopping mall, cinema, or retail store
+              </div>
+            </div>
+
+            <div class="forms-section">
+              <h3 class="section-title">Business Information</h3>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label">Business Name *</label>
+                  <input
+                    type="text"
+                    class="form-input"
+                    id="businessName"
+                    placeholder="Enter business name"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Business Type *</label>
+                  <select class="form-select" id="businessType">
+                    <option value="">Select business type</option>
+                    <option value="shopping">Shopping Mall</option>
+                    <option value="cinema">Cinema Theater</option>
+                    <option value="restaurant">Restaurant</option>
+                    <option value="retail">Retail Store</option>
+                    <option value="hotel">Hotel</option>
+                    <option value="foodcourt">Food Court</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Contact Email *</label>
+                  <input
+                    type="email"
+                    class="form-input"
+                    id="businessEmail"
+                    placeholder="business@email.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Phone Number *</label>
+                  <input
+                    type="tel"
+                    class="form-input"
+                    id="businessPhone"
+                    placeholder="+91 XXXXXXXXXX"
+                  />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Business Description</label>
+                <textarea
+                  class="form-textarea"
+                  id="businessDesc"
+                  placeholder="Describe your business, facilities, and unique features..."
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-success" onclick="addNewBusiness()">
+                  ➕ Add Business
+                </button>
+                <button class="btn" onclick="showTab('business')">
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Revenue Reports Tab -->
+          <div id="reports" class="tab-content">
+            <div class="page-header">
+              <h1 class="page-title">Revenue Reports</h1>
+              <div class="page-meta">Track your financial performance</div>
+            </div>
+
+            <div class="stats-cards">
+              <div class="stat-card">
+                <h3>Total Revenue</h3>
+                <div class="value">$42,580</div>
+              </div>
+              <div class="stat-card">
+                <h3>This Month</h3>
+                <div class="value">$8,420</div>
+              </div>
+              <div class="stat-card">
+                <h3>Last Month</h3>
+                <div class="value">$7,890</div>
+              </div>
+              <div class="stat-card">
+                <h3>Growth</h3>
+                <div class="value">+6.7%</div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Settings Tab -->
+          <div id="settings" class="tab-content">
+            <div class="page-header">
+              <h1 class="page-title">Settings</h1>
+              <div class="page-meta">Customize your dashboard preferences</div>
+            </div>
+
+            <div class="forms-section">
+              <h3 class="section-title">Account Settings</h3>
+              <div class="form-group">
+                <label class="form-label">Email Notifications</label>
+                <select class="form-select" id="notification">
+                  <option>All notifications</option>
+                  <option>Important only</option>
+                  <option>None</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Language</label>
+                <select class="form-select" id="language">
+                  <option>English</option>
+                  <option>Hindi</option>
+                  <option>Telugu</option>
+                  <option>Tamil</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Currency</label>
+                <select class="form-select" id="currency">
+                  <option>USD ($)</option>
+                  <option>INR (₹)</option>
+                  <option>EUR (€)</option>
+                  <option>GBP (£)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Timezone</label>
+                <select class="form-select" id="timezone">
+                  <option>IST (India Standard Time)</option>
+                  <option>EST (Eastern Standard Time)</option>
+                  <option>PST (Pacific Standard Time)</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" onclick="saveSettings()">
+                Save Settings
+              </button>
+            </div>
+          </div>
+
+          <!-- Other tabs -->
+          <div id="analytics" class="tab-content">
+            <div class="page-header">
+              <h1 class="page-title">Business Analytics</h1>
+              <div class="page-meta">
+                Performance insights and customer feedback analytics
+              </div>
+            </div>
+            <div class="forms-section">
+              <h3 class="section-title">Analytics Dashboard</h3>
+              <p>Analytics content would go here...</p>
+            </div>
+          </div>
+
+          <div id="feedback" class="tab-content">
+            <div class="page-header">
+              <h1 class="page-title">Customer Feedback</h1>
+              <div class="page-meta">See what your customers are saying</div>
+            </div>
+            <div class="forms-section">
+              <h3 class="section-title">Customer Insights</h3>
+              <p>Customer feedback content would go here...</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Edit Profile</h2>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" value="Rajesh Kumar" />
+        </div>
+        <div class="form-group">
+          <label for="title">Title</label>
+          <input type="text" id="title" value="Mall Owner & Manager" />
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" value="rajesh@businessownerpro.com" />
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" value="+1 (555) 123-4567" />
+        </div>
+        <div class="form-group">
+          <label for="bio">Bio</label>
+          <textarea id="bio">
+Experienced business owner with over 10 years in the shipping and mailing industry. Committed to providing excellent customer service and growing my business portfolio.</textarea
+          >
+        </div>
+        <div class="form-group">
+          <label>Profile Photo</label>
+          <div class="file-upload">
+            <input type="file" id="profilePhoto" accept="image/*" />
+            <div class="file-upload-label">
+              <i class="fas fa-cloud-upload-alt"></i> Click to upload a new
+              profile photo
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-secondary close-modal">Cancel</button>
+          <button class="btn btn-primary" id="saveProfile">Save Changes</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // ========================================
+      // AUTHENTICATION CHECK
+      // ========================================
+      document.addEventListener('DOMContentLoaded', function () {
+        // Check if user is authenticated
+        const authToken = localStorage.getItem('auth_token');
+        const userType = localStorage.getItem('user_type');
+
+        if (!authToken) {
+          // Redirect back to login if not authenticated
+          alert('Bro, you need to login first!');
+          window.location.href = 'index.html';
+          return;
+        }
+
+        if (userType !== 'business_owner') {
+          // If customer tries to access owner dashboard
+          alert(
+            'Access denied. This dashboard is for business owners only, bro.'
+          );
+          window.location.href = 'index.html';
+          return;
+        }
+
+        // User is authenticated owner, initialize the dashboard
+        console.log('Welcome to Owner Dashboard!');
+        loadOwnerProfile();
+        showTab('dashboard');
+
+        // Initialize any charts if needed
+        setTimeout(initializeRevenueChart, 100);
+      });
+
+      // Load owner profile data
+      function loadOwnerProfile() {
+        const userEmail = localStorage.getItem('user_email');
+        const userName = localStorage.getItem('user_name');
+
+        if (userName) {
+          // Update profile name throughout the dashboard
+          document.querySelector('.user-name').textContent = userName;
+          document.querySelector('.profile-info h1').textContent = userName;
+
+          // Update email if available
+          if (userEmail) {
+            console.log(`Welcome business owner: ${userName} (${userEmail})`);
+          }
+        }
+      }
+
+      // ========================================
+      // LOGOUT FUNCTION
+      // ========================================
+      function logout() {
+        // Clear authentication data
+        localStorage.removeItem('auth_token');
+        localStorage.removeItem('user_type');
+        localStorage.removeItem('user_email');
+        localStorage.removeItem('user_name');
+
+        // Redirect to login page
+        alert('Logged out successfully!');
+        window.location.href = 'index.html';
+      }
+
+      // Business Data
+      const businessData = {
+        citycenter: {
+          name: 'City Center Mall',
+          type: 'Shopping Mall',
+          locations: 2,
+          rating: '4.5⭐ (247 reviews)',
+          feedbacks: '1,247',
+          locationDetails: [
+            {
+              name: 'Madhapur Branch',
+              address: 'Hitech City Road, Madhapur',
+              city: 'Hyderabad',
+              status: 'Active',
+            },
+            {
+              name: 'Bangalore Branch',
+              address: 'Whitefield Main Road',
+              city: 'Bangalore',
+              status: 'Active',
+            },
+          ],
+        },
+        pvr: {
+          name: 'PVR Cinemas',
+          type: 'Cinema Theater',
+          locations: 2,
+          rating: '4.2⭐ (189 reviews)',
+          feedbacks: '856',
+          locationDetails: [
+            {
+              name: 'Inorbit Mall',
+              address: 'Inorbit Mall, Madhapur',
+              city: 'Hyderabad',
+              status: 'Active',
+            },
+            {
+              name: 'Gachibowli',
+              address: 'DLF Cyber City, Gachibowli',
+              city: 'Hyderabad',
+              status: 'Active',
+            },
+          ],
+        },
+        foodcourt: {
+          name: 'Food Court Express',
+          type: 'Food Court',
+          locations: 1,
+          rating: '4.1⭐ (134 reviews)',
+          feedbacks: '423',
+          locationDetails: [
+            {
+              name: 'City Center Mall',
+              address: 'Level 3, City Center Mall',
+              city: 'Hyderabad',
+              status: 'Active',
+            },
+          ],
+        },
+      };
+
+      // Show Tab Function
+      function showTab(tabName) {
+        // Hide all tab contents
+        document.querySelectorAll('.tab-content').forEach((tab) => {
+          tab.classList.remove('active');
+        });
+
+        // Show selected tab
+        document.getElementById(tabName).classList.add('active');
+
+        // Update current tab in breadcrumb
+        document.getElementById('currentTab').textContent =
+          getTabDisplayName(tabName);
+
+        // Update sidebar active state
+        document.querySelectorAll('.nav-links a').forEach((link) => {
+          link.classList.remove('active');
+        });
+
+        // Find and activate the corresponding sidebar link
+        const activeLink = Array.from(
+          document.querySelectorAll('.nav-links a')
+        ).find((link) => link.getAttribute('onclick')?.includes(tabName));
+        if (activeLink) {
+          activeLink.classList.add('active');
+        }
+
+        // Initialize charts if needed
+        if (tabName === 'reports') {
+          setTimeout(initializeRevenueChart, 100);
+        }
+      }
+
+      // Get Tab Display Name
+      function getTabDisplayName(tabName) {
+        const names = {
+          dashboard: 'Dashboard',
+          business: 'My Businesses',
+          addBusiness: 'Add Business',
+          analytics: 'Analytics',
+          feedback: 'Customer Feedback',
+          reports: 'Revenue Reports',
+          settings: 'Settings',
+        };
+        return names[tabName] || tabName;
+      }
+
+      // View Business Details
+      function viewBusinessDetails(businessId) {
+        const business = businessData[businessId];
+        if (!business) return;
+
+        // Populate business details
+        document.getElementById('detailBusinessName').textContent =
+          business.name;
+        document.getElementById('detailBusinessType').textContent =
+          business.type;
+        document.getElementById('detailLocations').textContent =
+          business.locations;
+        document.getElementById('detailRating').textContent = business.rating;
+        document.getElementById('detailFeedbacks').textContent =
+          business.feedbacks;
+
+        // Populate location details
+        const locationTable = document.getElementById('locationDetails');
+        locationTable.innerHTML = '';
+
+        business.locationDetails.forEach((location) => {
+          locationTable.innerHTML += `
+                    <tr>
+                        <td>${location.name}</td>
+                        <td>${location.address}</td>
+                        <td>${location.city}</td>
+                        <td><span class="status-badge status-active">${location.status}</span></td>
+                    </tr>
+                `;
+        });
+
+        // Show business details and hide business list
+        document.getElementById('businessDetails').style.display = 'block';
+
+        // Scroll to top
+        window.scrollTo(0, 0);
+      }
+
+      // Hide Business Details
+      function hideBusinessDetails() {
+        document.getElementById('businessDetails').style.display = 'none';
+      }
+
+      // Edit Business
+      function editBusiness(businessId) {
+        alert(
+          `Editing business: ${businessData[businessId]?.name || businessId}`
+        );
+        // In real app, this would open an edit form with pre-filled data
+      }
+
+      // Delete Business
+      function deleteBusiness(businessId) {
+        const businessName = businessData[businessId]?.name || businessId;
+        if (
+          confirm(
+            `Are you sure you want to delete ${businessName}? This action cannot be undone.`
+          )
+        ) {
+          alert(`Business ${businessName} deleted successfully!`);
+          // In real app, this would make an API call to delete the business
+        }
+      }
+
+      // Add New Business
+      function addNewBusiness() {
+        const name = document.getElementById('businessName').value;
+        const type = document.getElementById('businessType').value;
+        const email = document.getElementById('businessEmail').value;
+        const phone = document.getElementById('businessPhone').value;
+        const desc = document.getElementById('businessDesc').value;
+
+        if (!name || !type || !email || !phone) {
+          alert('Please fill in all required fields (marked with *)');
+          return;
+        }
+
+        alert(
+          `Business "${name}" added successfully!\nType: ${type}\nEmail: ${email}\nPhone: ${phone}`
+        );
+
+        // Reset form
+        document.getElementById('businessName').value = '';
+        document.getElementById('businessType').value = '';
+        document.getElementById('businessEmail').value = '';
+        document.getElementById('businessPhone').value = '';
+        document.getElementById('businessDesc').value = '';
+
+        // Switch to business list
+        showTab('business');
+      }
+
+      // Generate Report
+      function generateReport() {
+        alert(
+          '📊 Generating comprehensive business report...\nReport will be ready for download shortly!'
+        );
+      }
+
+      // Switch to Customer View - UPDATED
+      function switchToCustomerView() {
+        if (
+          confirm(
+            'Switch to customer view? You can return to owner dashboard anytime.'
+          )
+        ) {
+          window.location.href = 'customer.html';
+        }
+      }
+
+      // Toggle Focus Mode
+      function toggleFocusMode() {
+        document.body.classList.toggle('focus-mode');
+      }
+
+      // Save Settings
+      function saveSettings() {
+        alert('Settings saved successfully!');
+      }
+
+      // Initialize Revenue Chart
+      function initializeRevenueChart() {
+        const ctx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: [
+              'Jan',
+              'Feb',
+              'Mar',
+              'Apr',
+              'May',
+              'Jun',
+              'Jul',
+              'Aug',
+              'Sep',
+              'Oct',
+              'Nov',
+              'Dec',
+            ],
+            datasets: [
+              {
+                label: 'Monthly Revenue ($)',
+                data: [
+                  6500, 7200, 8100, 7800, 8900, 9300, 10200, 9800, 10500, 11200,
+                  10800, 11500,
+                ],
+                borderColor: '#8e44ad',
+                backgroundColor: 'rgba(142, 68, 173, 0.1)',
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: {
+                  color: 'rgba(0, 0, 0, 0.05)',
+                },
+              },
+              x: {
+                grid: {
+                  display: false,
+                },
+              },
+            },
+            plugins: {
+              legend: {
+                display: true,
+                position: 'top',
+              },
+            },
+          },
+        });
+      }
+
+      // DOM Elements
+      const editProfileBtn = document.getElementById('editProfileBtn');
+      const editProfileModal = document.getElementById('editProfileModal');
+      const closeModalButtons = document.querySelectorAll('.close-modal');
+      const saveProfileBtn = document.getElementById('saveProfile');
+      const profileImage = document.getElementById('profileImage');
+      const profilePhotoInput = document.getElementById('profilePhoto');
+      const sidebarProfileImage = document.getElementById(
+        'sidebarProfileImage'
+      );
+
+      // Show Edit Profile Modal
+      editProfileBtn.addEventListener('click', () => {
+        editProfileModal.style.display = 'flex';
+      });
+
+      // Close Modals
+      closeModalButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          editProfileModal.style.display = 'none';
+        });
+      });
+
+      // Save Profile Changes
+      saveProfileBtn.addEventListener('click', () => {
+        // In a real app, you would save the data to a server here
+        alert('Profile updated successfully!');
+        editProfileModal.style.display = 'none';
+      });
+
+      // Profile image upload
+      profilePhotoInput.addEventListener('change', function (e) {
+        if (this.files && this.files[0]) {
+          const reader = new FileReader();
+
+          reader.onload = function (e) {
+            profileImage.innerHTML = `<img src="${e.target.result}" alt="Profile Photo">`;
+            sidebarProfileImage.innerHTML = `<img src="${e.target.result}" alt="Profile Photo">`;
+          };
+
+          reader.readAsDataURL(this.files[0]);
+        }
+      });
+
+      // Close modal when clicking outside
+      window.addEventListener('click', (e) => {
+        if (e.target === editProfileModal) {
+          editProfileModal.style.display = 'none';
+        }
+      });
+    </script>
+  </body>
+</html>

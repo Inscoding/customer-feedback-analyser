@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Analyzer - Multi-Category Service Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      /* === CUSTOMER ANALYZER STYLE CSS === */
+      :root {
+        --primary-blue: #0078d4;
+        --primary-dark: #1a1a1a;
+        --primary-light: #f3f2f1;
+        --border-color: #d2d0ce;
+        --text-primary: #323130;
+        --success: #107c10;
+        --warning: #d83b01;
+        --error: #a80000;
+        --zomato: #e23744;
+        --swiggy: #fc8019;
+        --shopping: #00b2a9;
+        --cinema: #ff6b6b;
+        --dmart: #2e86ab;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Segoe UI', SegoeUI, 'Helvetica Neue', Helvetica, Arial,
+          sans-serif;
+        background-color: #faf9f8;
+        color: var(--text-primary);
+        line-height: 1.6;
+      }
+
+      .app-container {
+        display: flex;
+        min-height: 100vh;
+      }
+
+      /* Sidebar Navigation */
+      .sidebar {
+        width: 280px;
+        background: var(--primary-dark);
+        color: white;
+        padding: 20px 0;
+      }
+
+      .logo {
+        padding: 0 20px 20px;
+        border-bottom: 1px solid #333;
+        margin-bottom: 20px;
+      }
+
+      .logo h1 {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: white;
+        background: linear-gradient(135deg, #0078d4, #00bcf2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .nav-section {
+        margin-bottom: 25px;
+      }
+
+      .nav-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #8a8886;
+        padding: 0 20px 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .nav-links {
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-bottom: 2px;
+      }
+
+      .nav-links a {
+        display: flex;
+        align-items: center;
+        padding: 12px 20px;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: all 0.2s;
+      }
+
+      .nav-links a:hover {
+        background-color: #2b2b2b;
+      }
+
+      .nav-links a.active {
+        background-color: var(--primary-blue);
+        border-left: 3px solid #50e6ff;
+      }
+
+      .nav-links .icon {
+        margin-right: 12px;
+        font-size: 1.1rem;
+      }
+
+      /* Main Content */
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Top Header */
+      .top-header {
+        background: white;
+        border-bottom: 1px solid var(--border-color);
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .breadcrumb {
+        font-size: 0.9rem;
+        color: #605e5c;
+      }
+
+      .breadcrumb a {
+        color: var(--primary-blue);
+        text-decoration: none;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .btn {
+        padding: 8px 16px;
+        border: 1px solid var(--border-color);
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.9rem;
+        transition: all 0.2s;
+      }
+
+      .btn-primary {
+        background: var(--primary-blue);
+        color: white;
+        border-color: var(--primary-blue);
+      }
+
+      .btn:hover {
+        background: #f3f2f1;
+      }
+
+      .btn-primary:hover {
+        background: #106ebe;
+      }
+
+      /* Content Area */
+      .content {
+        flex: 1;
+        padding: 24px;
+        overflow-y: auto;
+      }
+
+      .page-header {
+        margin-bottom: 24px;
+      }
+
+      .page-title {
+        font-size: 2.2rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: var(--text-primary);
+        background: linear-gradient(135deg, #0078d4, #00bcf2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .page-meta {
+        color: #605e5c;
+        font-size: 0.9rem;
+      }
+
+      /* Location Navigation */
+      .location-navigation {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .location-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .location-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+      }
+
+      .location-step {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .step-label {
+        font-size: 0.9rem;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #605e5c;
+      }
+
+      .dropdown {
+        padding: 10px 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        background: white;
+        font-size: 0.95rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .dropdown:hover {
+        border-color: var(--primary-blue);
+      }
+
+      .dropdown:focus {
+        outline: none;
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 2px rgba(0, 120, 212, 0.2);
+      }
+
+      /* Category Selection */
+      .category-selection {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 24px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .category-title {
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: var(--text-primary);
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+      }
+
+      .category-card {
+        background: #faf9f8;
+        border: 2px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .category-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      .category-card.active {
+        border-color: var(--primary-blue);
+        background: rgba(0, 120, 212, 0.05);
+      }
+
+      .category-card.zomato.active {
+        border-color: var(--zomato);
+        background: rgba(226, 55, 68, 0.05);
+      }
+
+      .category-card.swiggy.active {
+        border-color: var(--swiggy);
+        background: rgba(252, 128, 25, 0.05);
+      }
+
+      .category-card.shopping.active {
+        border-color: var(--shopping);
+        background: rgba(0, 178, 169, 0.05);
+      }
+
+      .category-card.cinema.active {
+        border-color: var(--cinema);
+        background: rgba(255, 107, 107, 0.05);
+      }
+
+      .category-card.dmart.active {
+        border-color: var(--dmart);
+        background: rgba(46, 134, 171, 0.05);
+      }
+
+      .category-icon {
+        font-size: 2.5rem;
+        margin-bottom: 12px;
+      }
+
+      .category-name {
+        font-weight: 600;
+        margin-bottom: 8px;
+        font-size: 1.1rem;
+      }
+
+      .category-stats {
+        font-size: 0.9rem;
+        color: #605e5c;
+      }
+
+      /* Specific Locations Grid */
+      .locations-grid {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+        display: none;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .locations-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 16px;
+        color: var(--text-primary);
+      }
+
+      .locations-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 12px;
+      }
+
+      .location-item {
+        background: #f8f9fa;
+        border: 1px solid var(--border-color);
+        border-radius: 6px;
+        padding: 16px;
+        cursor: pointer;
+        transition: all 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .location-item:hover {
+        background: #e7f3ff;
+        border-color: var(--primary-blue);
+      }
+
+      .location-item.active {
+        background: #e7f3ff;
+        border-color: var(--primary-blue);
+        font-weight: 600;
+      }
+
+      .location-image {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: 4px;
+      }
+
+      .location-name {
+        font-weight: 600;
+        margin-bottom: 4px;
+      }
+
+      .location-address {
+        font-size: 0.85rem;
+        color: #605e5c;
+      }
+
+      /* Dashboard Grid */
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .metric-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s;
+      }
+
+      .metric-card:hover {
+        transform: translateY(-2px);
+      }
+
+      .metric-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .metric-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      .metric-value {
+        font-size: 2.5rem;
+        font-weight: 300;
+        margin-bottom: 8px;
+        background: linear-gradient(135deg, #0078d4, #00bcf2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .metric-trend {
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .trend-up {
+        color: var(--success);
+      }
+
+      .trend-down {
+        color: var(--error);
+      }
+
+      /* Charts Section */
+      .charts-section {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 20px;
+        margin-bottom: 30px;
+      }
+
+      .chart-card {
+        background: white;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .chart-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .chart-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+      }
+
+      .chart-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      /* Focus Mode */
+      .focus-mode .sidebar {
+        display: none;
+      }
+
+      .focus-mode .main-content {
+        width: 100%;
+      }
+
+      /* Responsive Design */
+      @media (max-width: 1024px) {
+        .location-steps {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+
+        .charts-section {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .app-container {
+          flex-direction: column;
+        }
+
+        .sidebar {
+          width: 100%;
+          display: none;
+        }
+
+        .category-grid {
+          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        }
+
+        .location-item {
+          flex-direction: column;
+          text-align: center;
+        }
+
+        .location-image {
+          margin-bottom: 10px;
+        }
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.4);
+        padding-top: 60px;
+      }
+
+      .modal-content {
+        background-color: #fefefe;
+        margin: 5% auto;
+        padding: 20px;
+        border: 1px solid #888;
+        width: 80%;
+        max-width: 600px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .close {
+        color: #aaa;
+        float: right;
+        font-size: 28px;
+        font-weight: bold;
+      }
+
+      .close:hover,
+      .close:focus {
+        color: black;
+        text-decoration: none;
+        cursor: pointer;
+      }
+
+      .feedback-form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .feedback-form label {
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .feedback-form input,
+      .feedback-form select,
+      .feedback-form textarea {
+        padding: 10px;
+        border: 1px solid var(--border-color);
+        border-radius: 4px;
+        font-size: 1rem;
+      }
+
+      .feedback-form button {
+        padding: 10px;
+        background: var(--primary-blue);
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 1rem;
+      }
+
+      .feedback-form button:hover {
+        background: #106ebe;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar Navigation -->
+      <nav class="sidebar">
+        <div class="logo">
+          <h1>Customer Analyzer</h1>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-title">Analytics</div>
+          <ul class="nav-links">
+            <li>
+              <a href="#" class="active" onclick="showCategory('overview')"
+                ><span class="icon">📊</span>Dashboard Overview</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="showCategory('zomato')"
+                ><span class="icon">🍕</span>Food Delivery</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="showCategory('swiggy')"
+                ><span class="icon">🍔</span>Food Ordering</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="showCategory('shopping')"
+                ><span class="icon">🛍️</span>Shopping Malls</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="showCategory('cinema')"
+                ><span class="icon">🎬</span>Cinema Theaters</a
+              >
+            </li>
+            <li>
+              <a href="#" onclick="showCategory('dmart')"
+                ><span class="icon">🏪</span>Retail Stores</a
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="nav-section">
+          <div class="nav-title">Tools</div>
+          <ul class="nav-links">
+            <li>
+              <a href="#"><span class="icon">📈</span>Reports</a>
+            </li>
+            <li>
+              <a href="#"><span class="icon">🔍</span>Advanced Filters</a>
+            </li>
+            <li>
+              <a href="#"><span class="icon">📥</span>Export Data</a>
+            </li>
+            <li>
+              <a href="#"><span class="icon">⚙️</span>Settings</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Top Header -->
+        <header class="top-header">
+          <div class="breadcrumb">
+            Customer Analyzer /
+            <strong id="currentCategory">Dashboard Overview</strong>
+          </div>
+          <div class="header-actions">
+            <button class="btn" onclick="toggleFocusMode()">
+              🎯 Focus Mode
+            </button>
+            <button class="btn btn-primary">🤖 AI Insights</button>
+          </div>
+        </header>
+
+        <!-- Content Area -->
+        <div class="content">
+          <!-- Page Header -->
+          <div class="page-header">
+            <h1 class="page-title" id="pageTitle">
+              Customer Feedback Analytics
+            </h1>
+            <div class="page-meta">Real-time dashboard • Updated just now</div>
+          </div>
+
+          <!-- Location Navigation -->
+          <div class="location-navigation">
+            <div class="location-title">📍 Location Selection</div>
+            <div class="location-steps">
+              <div class="location-step">
+                <label class="step-label">State</label>
+                <select
+                  class="dropdown"
+                  id="stateSelect"
+                  onchange="loadDistricts()"
+                >
+                  <option value="">Select State</option>
+                  <option value="telangana">Telangana</option>
+                  <option value="andhra">Andhra Pradesh</option>
+                </select>
+              </div>
+              <div class="location-step">
+                <label class="step-label">District</label>
+                <select
+                  class="dropdown"
+                  id="districtSelect"
+                  onchange="loadCities()"
+                  disabled
+                >
+                  <option value="">Select District</option>
+                </select>
+              </div>
+              <div class="location-step">
+                <label class="step-label">City</label>
+                <select
+                  class="dropdown"
+                  id="citySelect"
+                  onchange="loadSpecificLocations()"
+                  disabled
+                >
+                  <option value="">Select City</option>
+                </select>
+              </div>
+              <div class="location-step">
+                <label class="step-label">Service Type</label>
+                <select
+                  class="dropdown"
+                  id="serviceSelect"
+                  onchange="filterByService()"
+                  disabled
+                >
+                  <option value="all">All Services</option>
+                  <option value="zomato">Food Delivery</option>
+                  <option value="swiggy">Food Ordering</option>
+                  <option value="shopping">Shopping Malls</option>
+                  <option value="cinema">Cinema Theaters</option>
+                  <option value="dmart">Retail Stores</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Specific Locations Grid -->
+          <div class="locations-grid" id="locationsGrid">
+            <div class="locations-title">🏬 Available Locations</div>
+            <div class="locations-container" id="locationsContainer">
+              <!-- Locations will be dynamically loaded -->
+            </div>
+          </div>
+
+          <!-- Category Selection -->
+          <div class="category-selection">
+            <div class="category-title">📋 Service Categories</div>
+            <div class="category-grid">
+              <div
+                class="category-card zomato active"
+                onclick="selectCategory('zomato')"
+              >
+                <div class="category-icon">🍕</div>
+                <div class="category-name">Food Delivery</div>
+                <div class="category-stats">247 feedbacks • 4.2⭐</div>
+              </div>
+              <div
+                class="category-card swiggy"
+                onclick="selectCategory('swiggy')"
+              >
+                <div class="category-icon">🍔</div>
+                <div class="category-name">Food Ordering</div>
+                <div class="category-stats">189 feedbacks • 4.3⭐</div>
+              </div>
+              <div
+                class="category-card shopping"
+                onclick="selectCategory('shopping')"
+              >
+                <div class="category-icon">🛍️</div>
+                <div class="category-name">Shopping Malls</div>
+                <div class="category-stats">156 feedbacks • 4.1⭐</div>
+              </div>
+              <div
+                class="category-card cinema"
+                onclick="selectCategory('cinema')"
+              >
+                <div class="category-icon">🎬</div>
+                <div class="category-name">Cinema Theaters</div>
+                <div class="category-stats">134 feedbacks • 3.9⭐</div>
+              </div>
+              <div
+                class="category-card dmart"
+                onclick="selectCategory('dmart')"
+              >
+                <div class="category-icon">🏪</div>
+                <div class="category-name">Retail Stores</div>
+                <div class="category-stats">178 feedbacks • 4.4⭐</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Metrics Dashboard -->
+          <div class="dashboard-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <div class="metric-title">Total Feedbacks</div>
+              </div>
+              <div class="metric-value" id="totalFeedbacks">904</div>
+              <div class="metric-trend trend-up">↑ 15% from last month</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-header">
+                <div class="metric-title">Avg Satisfaction</div>
+              </div>
+              <div class="metric-value" id="avgSatisfaction">4.2⭐</div>
+              <div class="metric-trend trend-up">↑ 0.3 from last quarter</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-header">
+                <div class="metric-title">Response Rate</div>
+              </div>
+              <div class="metric-value" id="responseRate">92%</div>
+              <div class="metric-trend trend-up">↑ 5% improvement</div>
+            </div>
+            <div class="metric-card">
+              <div class="metric-header">
+                <div class="metric-title">Issue Resolution</div>
+              </div>
+              <div class="metric-value" id="resolutionRate">88%</div>
+              <div class="metric-trend trend-up">↑ 7% from last month</div>
+            </div>
+          </div>
+
+          <!-- Charts Section -->
+          <div class="charts-section">
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">📈 Feedback Trends by Category</div>
+                <div class="chart-actions">
+                  <button class="btn">Week</button>
+                  <button class="btn btn-primary">Month</button>
+                  <button class="btn">Quarter</button>
+                </div>
+              </div>
+              <canvas id="categoryTrendsChart" height="250"></canvas>
+            </div>
+            <div class="chart-card">
+              <div class="chart-header">
+                <div class="chart-title">🎯 Satisfaction Distribution</div>
+              </div>
+              <canvas id="satisfactionChart" height="250"></canvas>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Feedback Modal -->
+    <div id="feedbackModal" class="modal">
+      <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2 id="modalTitle">
+          Submit Feedback for <span id="locationName"></span>
+        </h2>
+        <form class="feedback-form" onsubmit="submitFeedback(event)">
+          <label for="fullName">Full Name:</label>
+          <input type="text" id="fullName" name="fullName" required />
+
+          <label for="lastVisited">Last Visited Date:</label>
+          <input type="date" id="lastVisited" name="lastVisited" required />
+
+          <label for="rating">Rating:</label>
+          <select id="rating" name="rating" required>
+            <option value="">Select Rating</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+
+          <label for="feedback">Feedback:</label>
+          <textarea id="feedback" name="feedback" rows="5" required></textarea>
+
+          <label for="billUpload">Upload Last Visited Bill (optional):</label>
+          <input
+            type="file"
+            id="billUpload"
+            name="billUpload"
+            accept="image/*,application/pdf"
+          />
+
+          <button type="submit">Submit Feedback</button>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      // ========================================
+      // GLOBAL VARIABLES & DATA STRUCTURE
+      // ========================================
+      let currentCategory = 'overview';
+      let selectedLocation = '';
+
+      const locationData = {
+        telangana: {
+          districts: {
+            adilabad: ['Adilabad'],
+            kumurambheemasifabad: ['Asifabad'],
+            mancherial: ['Mancherial'],
+            nirmal: ['Nirmal'],
+            nizamabad: ['Nizamabad'],
+            jagtial: ['Jagtial'],
+            peddapalli: ['Peddapalli'],
+            kamareddy: ['Kamareddy'],
+            rajannasircilla: ['Sircilla'],
+            karimnagar: ['Karimnagar'],
+            jayashankarbhupalpally: ['Bhupalpally'],
+            sangareddy: ['Sangareddy'],
+            medak: ['Medak'],
+            siddipet: ['Siddipet'],
+            jangaon: ['Jangaon'],
+            hanumakonda: ['Hanumakonda'],
+            warangal: ['Warangal'],
+            mulugu: ['Mulugu'],
+            bhadradrikothagudem: ['Kothagudem'],
+            khammam: ['Khammam'],
+            mahabubabad: ['Mahabubabad'],
+            suryapet: ['Suryapet'],
+            nalgonda: ['Nalgonda'],
+            yadadribhuvanagiri: ['Bhuvanagiri'],
+            medchalmalkajgiri: ['Shamirpet'],
+            hyderabad: ['Hyderabad', 'Secunderabad', 'Cyberabad'],
+            rangareddy: ['Shamshabad', 'Madhapur', 'Gachibowli', 'Kondapur'],
+            vikarabad: ['Vikarabad'],
+            narayanpet: ['Narayanpet'],
+            mahabubnagar: ['Mahabubnagar'],
+            nagarkurnool: ['Nagarkurnool'],
+            wanaparthy: ['Wanaparthy'],
+            jogulambagadwal: ['Gadwal'],
+          },
+          locations: {
+            hyderabad: {
+              'Food Delivery': [
+                'Zomato - Jubilee Hills',
+                'Swiggy - Banjara Hills',
+                'Zomato - Hitech City',
+                'Swiggy - Financial District',
+              ],
+              'Shopping Malls': [
+                'Inorbit Mall - Cyberabad',
+                'Forum Sujana Mall - Kukatpally',
+                'City Center - MG Road',
+                'GVK One - Banjara Hills',
+              ],
+              'Cinema Theaters': [
+                'PVR - Inorbit',
+                'IMAX - Prasadz',
+                'AMB Cinemas - Gachibowli',
+                'Cinepolis - Forum Mall',
+              ],
+              'Retail Stores': [
+                'D-Mart - Kukatpally',
+                'More Supermarket - Madhapur',
+                'Reliance Fresh - Jubilee Hills',
+                'Big Bazaar - Secunderabad',
+              ],
+            },
+            madhapur: {
+              'Food Delivery': [
+                'Zomato - Hitech City',
+                'Swiggy - Raidurg',
+                'Zomato - Gachibowli',
+                'Swiggy - Kondapur',
+              ],
+              'Shopping Malls': [
+                'Inorbit Mall - Madhapur',
+                'DLF Mall - Gachibowli',
+              ],
+              'Cinema Theaters': ['PVR - Inorbit Madhapur', 'Cinepolis - DLF'],
+              'Retail Stores': [
+                'D-Mart - Madhapur',
+                'Reliance Smart - Gachibowli',
+              ],
+            },
+            warangal: {
+              'Food Delivery': [
+                'Zomato - Hanamkonda',
+                'Swiggy - Warangal Fort',
+                'Zomato - Kazipet',
+                'Swiggy - Narsampet',
+              ],
+              'Shopping Malls': [
+                'Kakatiya Mall - Hanamkonda',
+                'SVS Mall - Warangal',
+              ],
+              'Cinema Theaters': [
+                'PVR - Kakatiya Mall',
+                'INOX - SVS Mall',
+                'Sudha Theatre - Hanamkonda',
+                'Alankar - Kazipet',
+              ],
+              'Retail Stores': [
+                'D-Mart - Hanamkonda',
+                'Reliance Fresh - Warangal',
+                'More Supermarket - Kazipet',
+                "Spencer's - Narsampet",
+              ],
+            },
+            nizamabad: {
+              'Food Delivery': [
+                'Zomato - Nizamabad Main',
+                'Swiggy - Armoor',
+                'Zomato - Bodhan',
+                'Swiggy - Kamareddy',
+              ],
+              'Shopping Malls': [
+                'Sai Datta Mall - Nizamabad',
+                'Shanti Mall - Armoor',
+              ],
+              'Cinema Theaters': [
+                'PVR - Sai Datta Mall',
+                'INOX - Shanti Mall',
+                'Jyothi Theatre - Nizamabad',
+                'Santhoshi - Bodhan',
+              ],
+              'Retail Stores': [
+                'D-Mart - Nizamabad',
+                'Reliance Smart - Armoor',
+                'More Supermarket - Bodhan',
+                'Big Bazaar - Kamareddy',
+              ],
+            },
+          },
+        },
+        andhra: {
+          districts: {
+            srikakulam: ['Srikakulam'],
+            parvathipurammanyam: ['Parvathipuram'],
+            vizianagaram: ['Vizianagaram'],
+            visakhapatnam: ['Visakhapatnam'],
+            allurisitharamaraju: ['Paderu'],
+            anakapalli: ['Anakapalli'],
+            kakinada: ['Kakinada'],
+            eastgodavari: ['Rajamahendravaram'],
+            drbrambedkarkonaseema: ['Amalapuram'],
+            eluru: ['Eluru'],
+            westgodavari: ['Bhimavaram'],
+            ntr: ['Vijayawada'],
+            krishna: ['Machilipatnam'],
+            palnadu: ['Narasaraopeta'],
+            guntur: ['Guntur'],
+            bapatla: ['Bapatla'],
+            sripottisriramulunellore: ['Nellore'],
+            prakasam: ['Ongole'],
+            kurnool: ['Kurnool'],
+            nandyal: ['Nandyal'],
+            ananthapuramu: ['Anantapuram'],
+            srisathyasai: ['Puttaparthi'],
+            ysrkadapa: ['Kadapa'],
+            annamayya: ['Rayachoti'],
+            tirupati: ['Tirupati'],
+            chittoor: ['Chittoor'],
+          },
+          locations: {
+            visakhapatnam: {
+              'Food Delivery': [
+                'Zomato - MVP Colony',
+                'Swiggy - Dwarka Nagar',
+                'Zomato - Beach Road',
+                'Swiggy - Gajuwaka',
+              ],
+              'Shopping Malls': [
+                'CMR Central - Maddilapalem',
+                'Vizag Central - Jagadamba',
+                'Inox Mall - Beach Road',
+                'South India Shopping Mall - MVP',
+              ],
+              'Cinema Theaters': [
+                'INOX - CMR Central',
+                'PVR - Vizag Central',
+                'Jagadamba Theatre - Jagadamba',
+                'Melody Theatre - Beach Road',
+              ],
+              'Retail Stores': [
+                'D-Mart - MVP Colony',
+                'Reliance Fresh - Seethammadhara',
+                'More Supermarket - Gajuwaka',
+                "Spencer's - Dwarka Nagar",
+              ],
+            },
+            vijayawada: {
+              'Food Delivery': [
+                'Zomato - Benz Circle',
+                'Swiggy - MG Road',
+                'Zomato - Labbipet',
+                'Swiggy - Bhavanipuram',
+              ],
+              'Shopping Malls': [
+                'PVP Square - MG Road',
+                'Trendset Mall - Benz Circle',
+                'LEPL Icon - Labbipet',
+                'MVR Mall - Bhavanipuram',
+              ],
+              'Cinema Theaters': [
+                'INOX - PVP Square',
+                'PVR - Trendset Mall',
+                'Cinepolis - LEPL Icon',
+                'Alankar Theatre - Governorpet',
+              ],
+              'Retail Stores': [
+                'D-Mart - Benz Circle',
+                'Reliance Smart - Labbipet',
+                'More Supermarket - Patamata',
+                'Big Bazaar - MG Road',
+              ],
+            },
+          },
+        },
+      };
+
+      // ========================================
+      // INITIALIZATION
+      // ========================================
+      document.addEventListener('DOMContentLoaded', function () {
+        initializeCharts();
+        selectCategory('overview');
+      });
+
+      // ========================================
+      // LOCATION FUNCTIONS
+      // ========================================
+      function loadDistricts() {
+        const stateSelect = document.getElementById('stateSelect');
+        const districtSelect = document.getElementById('districtSelect');
+        const citySelect = document.getElementById('citySelect');
+        const serviceSelect = document.getElementById('serviceSelect');
+
+        const state = stateSelect.value;
+
+        districtSelect.innerHTML = '<option value="">Select District</option>';
+        citySelect.innerHTML = '<option value="">Select City</option>';
+        serviceSelect.disabled = true;
+        districtSelect.disabled = true;
+        citySelect.disabled = true;
+
+        if (state && locationData[state]) {
+          districtSelect.disabled = false;
+          const districts = Object.keys(locationData[state].districts);
+
+          districts.forEach((district) => {
+            const option = document.createElement('option');
+            option.value = district;
+            option.textContent =
+              district.charAt(0).toUpperCase() +
+              district.slice(1).replace(/([A-Z])/g, ' $1');
+            districtSelect.appendChild(option);
+          });
+        }
+
+        hideLocationsGrid();
+      }
+
+      function loadCities() {
+        const stateSelect = document.getElementById('stateSelect');
+        const districtSelect = document.getElementById('districtSelect');
+        const citySelect = document.getElementById('citySelect');
+        const serviceSelect = document.getElementById('serviceSelect');
+
+        const state = stateSelect.value;
+        const district = districtSelect.value;
+
+        citySelect.innerHTML = '<option value="">Select City</option>';
+        citySelect.disabled = true;
+        serviceSelect.disabled = true;
+
+        if (
+          state &&
+          district &&
+          locationData[state] &&
+          locationData[state].districts[district]
+        ) {
+          citySelect.disabled = false;
+          const cities = locationData[state].districts[district];
+
+          cities.forEach((city) => {
+            const option = document.createElement('option');
+            option.value = city.toLowerCase();
+            option.textContent = city;
+            citySelect.appendChild(option);
+          });
+        }
+
+        hideLocationsGrid();
+      }
+
+      function loadSpecificLocations() {
+        const stateSelect = document.getElementById('stateSelect');
+        const districtSelect = document.getElementById('districtSelect');
+        const citySelect = document.getElementById('citySelect');
+        const serviceSelect = document.getElementById('serviceSelect');
+
+        const state = stateSelect.value;
+        const district = districtSelect.value;
+        const city = citySelect.value;
+
+        serviceSelect.disabled = !city;
+
+        if (
+          state &&
+          city &&
+          locationData[state] &&
+          locationData[state].locations[city]
+        ) {
+          showLocationsGrid();
+          displayAllLocations(city, state);
+        } else {
+          hideLocationsGrid();
+        }
+      }
+
+      function filterByService() {
+        const stateSelect = document.getElementById('stateSelect');
+        const citySelect = document.getElementById('citySelect');
+        const serviceSelect = document.getElementById('serviceSelect');
+
+        const state = stateSelect.value;
+        const city = citySelect.value;
+        const service = serviceSelect.value;
+
+        if (
+          state &&
+          city &&
+          locationData[state] &&
+          locationData[state].locations[city]
+        ) {
+          if (service === 'all') {
+            displayAllLocations(city, state);
+          } else {
+            displayServiceLocations(city, state, service);
+          }
+        }
+      }
+
+      function displayAllLocations(city, state) {
+        const locationsContainer =
+          document.getElementById('locationsContainer');
+        const locations = locationData[state].locations[city];
+        let locationsHTML = '';
+
+        Object.keys(locations).forEach((serviceType) => {
+          locations[serviceType].forEach((location) => {
+            let imageSrc = '';
+            if (location.toLowerCase().includes('pvr')) {
+              imageSrc = 'https://via.placeholder.com/50?text=PVR'; // Placeholder image for PVR
+            } else if (
+              location.toLowerCase().includes('zomato') ||
+              location.toLowerCase().includes('swiggy')
+            ) {
+              imageSrc = 'https://via.placeholder.com/50?text=Food'; // Placeholder for food delivery
+            } else if (location.toLowerCase().includes('mall')) {
+              imageSrc = 'https://via.placeholder.com/50?text=Mall'; // Placeholder for malls
+            } else if (
+              location.toLowerCase().includes('d-mart') ||
+              location.toLowerCase().includes('reliance')
+            ) {
+              imageSrc = 'https://via.placeholder.com/50?text=Store'; // Placeholder for retail
+            }
+
+            locationsHTML += `
+                        <div class="location-item" onclick="selectLocation('${location}', event)">
+                            ${
+                              imageSrc
+                                ? `<img src="${imageSrc}" alt="${location}" class="location-image">`
+                                : ''
+                            }
+                            <div>
+                                <div class="location-name">${location}</div>
+                                <div class="location-address">${serviceType} • ${city}</div>
+                            </div>
+                        </div>
+                    `;
+          });
+        });
+
+        locationsContainer.innerHTML = locationsHTML;
+      }
+
+      function displayServiceLocations(city, state, service) {
+        const locationsContainer =
+          document.getElementById('locationsContainer');
+        const locations = locationData[state].locations[city];
+        const serviceNames = {
+          zomato: 'Food Delivery',
+          swiggy: 'Food Ordering',
+          shopping: 'Shopping Malls',
+          cinema: 'Cinema Theaters',
+          dmart: 'Retail Stores',
+        };
+
+        const serviceType = serviceNames[service];
+        let locationsHTML = '';
+
+        if (locations[serviceType]) {
+          locations[serviceType].forEach((location) => {
+            let imageSrc = '';
+            if (location.toLowerCase().includes('pvr')) {
+              imageSrc = 'https://via.placeholder.com/50?text=PVR'; // Placeholder image for PVR
+            } else if (
+              location.toLowerCase().includes('zomato') ||
+              location.toLowerCase().includes('swiggy')
+            ) {
+              imageSrc = 'https://via.placeholder.com/50?text=Food'; // Placeholder for food delivery
+            } else if (location.toLowerCase().includes('mall')) {
+              imageSrc = 'https://via.placeholder.com/50?text=Mall'; // Placeholder for malls
+            } else if (
+              location.toLowerCase().includes('d-mart') ||
+              location.toLowerCase().includes('reliance')
+            ) {
+              imageSrc = 'https://via.placeholder.com/50?text=Store'; // Placeholder for retail
+            }
+
+            locationsHTML += `
+                        <div class="location-item" onclick="selectLocation('${location}', event)">
+                            ${
+                              imageSrc
+                                ? `<img src="${imageSrc}" alt="${location}" class="location-image">`
+                                : ''
+                            }
+                            <div>
+                                <div class="location-name">${location}</div>
+                                <div class="location-address">${serviceType} • ${city}</div>
+                            </div>
+                        </div>
+                    `;
+          });
+        }
+
+        locationsContainer.innerHTML = locationsHTML;
+      }
+
+      function showLocationsGrid() {
+        document.getElementById('locationsGrid').style.display = 'block';
+      }
+
+      function hideLocationsGrid() {
+        document.getElementById('locationsGrid').style.display = 'none';
+      }
+
+      // ========================================
+      // CATEGORY & DASHBOARD FUNCTIONS
+      // ========================================
+      function selectCategory(category) {
+        currentCategory = category;
+
+        // Update active category cards
+        document.querySelectorAll('.category-card').forEach((card) => {
+          card.classList.remove('active');
+        });
+
+        if (category !== 'overview') {
+          const card = document.querySelector(`.category-card.${category}`);
+          if (card) card.classList.add('active');
+        } else {
+          document
+            .querySelector('.category-card.zomato')
+            .classList.add('active');
+        }
+
+        // Update breadcrumb and title
+        document.getElementById('currentCategory').textContent =
+          getCategoryName(category);
+        document.getElementById('pageTitle').textContent = `${getCategoryName(
+          category
+        )} Analytics`;
+
+        // Update dashboard data
+        updateDashboardData(category);
+      }
+
+      function showCategory(category) {
+        selectCategory(category);
+
+        // Update sidebar active state
+        document.querySelectorAll('.nav-links a').forEach((link) => {
+          link.classList.remove('active');
+        });
+        event.currentTarget.classList.add('active');
+      }
+
+      function getCategoryName(category) {
+        const names = {
+          overview: 'Dashboard Overview',
+          zomato: 'Food Delivery',
+          swiggy: 'Food Ordering',
+          shopping: 'Shopping Malls',
+          cinema: 'Cinema Theaters',
+          dmart: 'Retail Stores',
+        };
+        return names[category] || 'Dashboard Overview';
+      }
+
+      function updateDashboardData(category) {
+        const data = {
+          overview: {
+            feedbacks: '904',
+            satisfaction: '4.2⭐',
+            response: '92%',
+            resolution: '88%',
+          },
+          zomato: {
+            feedbacks: '247',
+            satisfaction: '4.2⭐',
+            response: '94%',
+            resolution: '90%',
+          },
+          swiggy: {
+            feedbacks: '189',
+            satisfaction: '4.3⭐',
+            response: '91%',
+            resolution: '87%',
+          },
+          shopping: {
+            feedbacks: '156',
+            satisfaction: '4.1⭐',
+            response: '89%',
+            resolution: '85%',
+          },
+          cinema: {
+            feedbacks: '134',
+            satisfaction: '3.9⭐',
+            response: '88%',
+            resolution: '82%',
+          },
+          dmart: {
+            feedbacks: '178',
+            satisfaction: '4.4⭐',
+            response: '95%',
+            resolution: '92%',
+          },
+        };
+
+        const categoryData = data[category] || data.overview;
+
+        document.getElementById('totalFeedbacks').textContent =
+          categoryData.feedbacks;
+        document.getElementById('avgSatisfaction').textContent =
+          categoryData.satisfaction;
+        document.getElementById('responseRate').textContent =
+          categoryData.response;
+        document.getElementById('resolutionRate').textContent =
+          categoryData.resolution;
+      }
+
+      function selectLocation(locationName, event) {
+        document.querySelectorAll('.location-item').forEach((item) => {
+          item.classList.remove('active');
+        });
+        if (event) event.currentTarget.classList.add('active');
+
+        selectedLocation = locationName;
+        openModal(locationName);
+        updateLocationData(locationName);
+      }
+
+      function updateLocationData(location) {
+        console.log(`Loading data for location: ${location}`);
+        // In real app, fetch API data here
+      }
+
+      // ========================================
+      // MODAL FUNCTIONS
+      // ========================================
+      function openModal(location) {
+        document.getElementById('locationName').textContent = location;
+        document.getElementById('feedbackModal').style.display = 'block';
+      }
+
+      function closeModal() {
+        document.getElementById('feedbackModal').style.display = 'none';
+        // Reset form
+        document.querySelector('.feedback-form').reset();
+      }
+
+      function submitFeedback(event) {
+        event.preventDefault();
+        const formData = new FormData(event.target);
+        const data = {
+          location: selectedLocation,
+          fullName: formData.get('fullName'),
+          lastVisited: formData.get('lastVisited'),
+          rating: formData.get('rating'),
+          feedback: formData.get('feedback'),
+          bill: formData.get('billUpload'), // This would be the file object
+        };
+        console.log('Feedback submitted:', data);
+        // In a real app, send to server via API
+        alert('Thank you for your feedback!');
+        closeModal();
+      }
+
+      // Close modal when clicking outside
+      window.onclick = function (event) {
+        const modal = document.getElementById('feedbackModal');
+        if (event.target === modal) {
+          closeModal();
+        }
+      };
+
+      // ========================================
+      // CHARTS - FIXED & WORKING
+      // ========================================
+      function initializeCharts() {
+        // Category Trends Chart
+        const trendsCtx = document
+          .getElementById('categoryTrendsChart')
+          .getContext('2d');
+        new Chart(trendsCtx, {
+          type: 'bar',
+          data: {
+            labels: [
+              'Food Delivery',
+              'Food Ordering',
+              'Shopping Malls',
+              'Cinema',
+              'Retail Stores',
+            ],
+            datasets: [
+              {
+                label: 'Positive Feedbacks',
+                data: [180, 150, 120, 100, 160],
+                backgroundColor: '#107c10',
+              },
+              {
+                label: 'Negative Feedbacks',
+                data: [25, 18, 20, 28, 12],
+                backgroundColor: '#a80000',
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { position: 'top' },
+            },
+            scales: { y: { beginAtZero: true } },
+          },
+        });
+
+        // Satisfaction Chart - FIXED
+        const satisfactionCtx = document
+          .getElementById('satisfactionChart')
+          .getContext('2d');
+        new Chart(satisfactionCtx, {
+          type: 'doughnut',
+          data: {
+            labels: ['5 Stars', '4 Stars', '3 Stars', '2 Stars', '1 Star'],
+            datasets: [
+              {
+                data: [45, 30, 15, 6, 4],
+                backgroundColor: [
+                  '#107c10',
+                  '#5db85d',
+                  '#ffb900',
+                  '#d83b01',
+                  '#a80000',
+                ],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: { position: 'bottom' },
+            },
+          },
+        });
+      }
+
+      // ========================================
+      // UTILITY FUNCTIONS
+      // ========================================
+      function toggleFocusMode() {
+        document.body.classList.toggle('focus-mode');
+      }
+    </script>
+  </body>
+</html>

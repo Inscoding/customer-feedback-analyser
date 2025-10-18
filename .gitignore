@@ -1,0 +1,32 @@
+# ======================================
+# 🧠 Python / FastAPI ignores
+# ======================================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+.venv/
+.env
+.env.*
+venv/
+.idea/
+.vscode/
+
+# ======================================
+# 🧠 Node / React (frontend) ignores
+# ======================================
+node_modules/
+dist/
+build/
+.vite/
+.env.local
+.env.development
+.env.production
+
+# ======================================
+# 🧠 System files
+# ======================================
+.DS_Store
+Thumbs.db
+*.swp
